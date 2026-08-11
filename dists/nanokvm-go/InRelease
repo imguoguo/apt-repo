@@ -1,0 +1,25 @@
+-----BEGIN PGP SIGNED MESSAGE-----
+Hash: SHA512
+
+Origin: Sipeed
+Label: Sipeed
+Suite: nanokvm-go
+Codename: nanokvm-go
+Architectures: armhf
+Components: main
+Description: Sipeed nanokvm-go package repository
+Date: Tue, 11 Aug 2026 09:58:20 GMT
+SHA256:
+ e7139fae836decb1b8a2d1314758a28bc626ee6fc41dc4e351afdf046713e808 1201 main/binary-armhf/Packages
+ 2cdeab5a22237e9dab8af1246449bab90d1d4edfa9847d1a872d488c0563ec6d 637 main/binary-armhf/Packages.gz
+SHA512:
+ cf86d88313f9e95d04244f4e3b933c4e2aa35c0741c4314a2b35f03bf95e06e7a80664cf75f023b7538ec09d871ec87212bb0d5a99c491eba37c7683bf1ecdde 1201 main/binary-armhf/Packages
+ 111f875b516543963c54d11e4302c91fbf203ec1324ec1cf3df1650efc161e0ab745751803f4a834fd9a5195a29d486ac43cb6ff9e10f225492822d4d662021d 637 main/binary-armhf/Packages.gz
+-----BEGIN PGP SIGNATURE-----
+
+iJEEARYKADkWIQSdnMO7hPqQMypTFzO56r4faYDbXQUCanryPBsUgAAAAAAEAA5t
+YW51MiwyLjUrMS4xMiwwLDMACgkQueq+H2mA21381AEAq9dCOFjMVCkk4iTZl6EW
+mWzC4UDvcJcGk9he0iMOZ5kBANWygcunpDlM9P5DXhYSdBPoJy69TSc8XmfAxqy2
+UJcL
+=Lmha
+-----END PGP SIGNATURE-----

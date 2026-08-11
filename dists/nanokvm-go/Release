@@ -5,7 +5,7 @@ Codename: nanokvm-go
 Architectures: armhf
 Components: main
 Description: Sipeed nanokvm-go package repository
-Date: Tue, 11 Aug 2026 09:55:05 GMT
+Date: Tue, 11 Aug 2026 09:58:20 GMT
 SHA256:
  e7139fae836decb1b8a2d1314758a28bc626ee6fc41dc4e351afdf046713e808 1201 main/binary-armhf/Packages
  2cdeab5a22237e9dab8af1246449bab90d1d4edfa9847d1a872d488c0563ec6d 637 main/binary-armhf/Packages.gz

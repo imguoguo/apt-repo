@@ -1,0 +1,30 @@
+{
+  "suites": {
+    "nanokvm-go": {
+      "versions": [
+        {
+          "version": "0.0.24",
+          "tarball_url": "https://cdn.sipeed.com/nanokvm-go/nanokvm-go_0.0.24.tar.gz",
+          "tarball_size": 21234554,
+          "tarball_sha512_b64": "DXrUdeKDt22Ax7igfpRLeCQyn7wmryLsNRai1PzrBLoZfn3csb5gPqSVFgrqcbMSRsFgmp7fDbWl+lR4mLUZyw==",
+          "debs": [
+            {
+              "package": "kvmcomm",
+              "filename": "kvmcomm_0.0.24_armhf.deb",
+              "size": 5942208,
+              "sha256": "bffbcfa2ffcdb3218d76591d8162875390464548ca2502c653a3658910c70be2",
+              "sha512_b64": "q955g27tHgC7EIXcRuM66gVBBS5K84lKEZT4AXWBDZNY3Knbx+mr9YQovHfJ5fYzf3o8VYs8ejEk4yby5TvL+w=="
+            },
+            {
+              "package": "nanokvm-go",
+              "filename": "nanokvm-go_0.0.24_armhf.deb",
+              "size": 15287640,
+              "sha256": "5c2ca0c748a3f8e3bc997019dcd6eca8b835959ad1d17bd74d53c010294384dc",
+              "sha512_b64": "2Gnc6Xh3dzmYmbM7NuZgIeYpWQUZHb0AFIis2RDeDath4Z7Lv2193OrIWRuS+EPX2h1N+oR8Mp81tDcEfeq+DA=="
+            }
+          ]
+        }
+      ]
+    }
+  }
+}

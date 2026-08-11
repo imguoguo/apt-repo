@@ -1,0 +1,41 @@
+name: Deploy APT repository to Pages
+
+# git tracks only signed metadata (dists/) + manifest.json. This workflow
+# re-downloads every pool .deb from the release CDN, verifies it against the
+# manifest checksums, assembles the full site and deploys it to GitHub Pages.
+# No signing happens here: InRelease is signed locally by the release operator.
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4 # TODO: pin to commit SHA before first production deploy
+      - name: Fetch and verify pool, assemble site
+        run: python3 scripts/publish.py fetch --out _site
+      - uses: actions/upload-pages-artifact@v3 # TODO: pin to commit SHA
+        with:
+          path: _site
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4 # TODO: pin to commit SHA

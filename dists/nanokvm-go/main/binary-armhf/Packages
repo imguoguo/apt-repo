@@ -1,0 +1,31 @@
+Package: kvmcomm
+Version: 0.0.24
+Architecture: armhf
+Maintainer: Sipeed <support@sipeed.com>
+Installed-Size: 10608
+Section: misc
+Priority: optional
+Homepage: https://github.com/sipeed
+Description: KVM communication service package
+ KVM communication runtime, scripts and systemd services.
+Filename: pool/nanokvm-go/kvmcomm_0.0.24_armhf.deb
+Size: 5942208
+MD5sum: be3136d1272b95c70b782acc763189f7
+SHA256: bffbcfa2ffcdb3218d76591d8162875390464548ca2502c653a3658910c70be2
+SHA512: abde79836eed1e00bb1085dc46e33aea0541052e4af3894a1194f80175810d9358dca9dbc7e9abf58428bc77c9e5f6337f7a3c558b3c7a3124e326f2e53bcbfb
+
+Package: nanokvm-go
+Version: 0.0.24
+Architecture: armhf
+Maintainer: Sipeed <support@sipeed.com>
+Installed-Size: 39961
+Section: misc
+Priority: optional
+Homepage: https://github.com/sipeed
+Description: NanoKVM Go application package
+ NanoKVM Go runtime files and service unit.
+Filename: pool/nanokvm-go/nanokvm-go_0.0.24_armhf.deb
+Size: 15287640
+MD5sum: 1035e76eaf8fdc5796309f76d7108d0c
+SHA256: 5c2ca0c748a3f8e3bc997019dcd6eca8b835959ad1d17bd74d53c010294384dc
+SHA512: d869dce9787777399899b33b36e66021e6295905191dbd001488acd910de0dab61e19ecbbf6d7ddceac8591b92f843d7da1d4dfa847c329f35b437047deabe0c

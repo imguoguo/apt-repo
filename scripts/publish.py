@@ -24,6 +24,7 @@ import base64
 import gzip
 import hashlib
 import json
+import os
 import shutil
 import subprocess
 import sys
@@ -260,15 +261,22 @@ def cmd_build(args):
         print(f"==> {suite}: Packages ({len(packages)} B), Release written")
 
         if not args.no_sign:
+            # In CI the passphrase arrives via APT_SIGNING_PASSPHRASE and gpg runs in
+            # loopback mode; locally it is absent and pinentry prompts interactively.
+            passphrase = os.environ.get("APT_SIGNING_PASSPHRASE")
             gpg = ["gpg", "--batch", "--yes"]
+            if passphrase is not None:
+                gpg += ["--pinentry-mode", "loopback", "--passphrase-fd", "0"]
             if args.gnupghome:
                 gpg += ["--homedir", args.gnupghome]
             if args.key:
                 gpg += ["-u", args.key]
+            stdin = passphrase.encode() if passphrase is not None else None
             subprocess.run(gpg + ["--clearsign", "-o", str(DISTS / suite / "InRelease"),
-                                  str(release_path)], check=True)
+                                  str(release_path)], check=True, input=stdin)
             subprocess.run(gpg + ["--armor", "--detach-sign", "-o",
-                                  str(DISTS / suite / "Release.gpg"), str(release_path)], check=True)
+                                  str(DISTS / suite / "Release.gpg"), str(release_path)],
+                           check=True, input=stdin)
             print(f"==> {suite}: InRelease + Release.gpg signed")
         else:
             print(f"==> {suite}: NOT signed (--no-sign)")

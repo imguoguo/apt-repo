@@ -1,0 +1,72 @@
+name: Release (import, sign, deploy)
+
+# One-click release: import the version currently published on the release CDN,
+# sign the apt metadata with the signing subkey (from repo secrets), commit the
+# manifest + signed dists back to main, then assemble and deploy the site.
+#
+# Secrets required:
+#   APT_SIGNING_KEY         armored export of the signing SUBKEY only
+#                           (gpg --export-secret-subkeys --armor <fpr>)
+#   APT_SIGNING_PASSPHRASE  passphrase for that key
+#
+# The offline master key never enters CI. A compromised runner could at worst
+# sign malicious metadata until the subkey is revoked via the master key.
+
+on:
+  workflow_dispatch:
+    inputs:
+      suite:
+        description: Product suite to import from the CDN
+        required: true
+        type: choice
+        options: [nanokvm-go, nanokvm-pro]
+
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+
+concurrency:
+  group: release
+  cancel-in-progress: false
+
+env:
+  SIGNING_KEY_FPR: 76179F0F0C92BD3E36C5615734E80F00C9975BC9
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4 # TODO: pin to commit SHA for sipeed org repo
+
+      - name: Import signing subkey
+        run: printf '%s' "${{ secrets.APT_SIGNING_KEY }}" | gpg --batch --import
+
+      - name: Import release from CDN (verified against OTA manifests)
+        run: python3 scripts/publish.py import --suite "${{ inputs.suite }}"
+
+      - name: Build and sign apt metadata
+        env:
+          APT_SIGNING_PASSPHRASE: ${{ secrets.APT_SIGNING_PASSPHRASE }}
+        run: python3 scripts/publish.py build --key "$SIGNING_KEY_FPR"
+
+      - name: Commit manifest and signed metadata
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add manifest.json dists/
+          git diff --cached --quiet || git commit -m "release: import ${{ inputs.suite }} from CDN"
+          git push
+
+      - name: Assemble site
+        run: python3 scripts/publish.py fetch --out _site
+
+      - uses: actions/upload-pages-artifact@v3 # TODO: pin to commit SHA
+        with:
+          path: _site
+
+      - id: deployment
+        uses: actions/deploy-pages@v4 # TODO: pin to commit SHA
